@@ -37,6 +37,12 @@ public class WifiScanThrottlingPreferenceController extends DeveloperOptionsPref
     }
 
     @Override
+    public boolean isAvailable() {
+        // Without FEATURE_WIFI, WifiFrameworkInitializer hands out a null WifiManager.
+        return mWifiManager != null;
+    }
+
+    @Override
     public String getPreferenceKey() {
         return WIFI_SCAN_THROTTLING_KEY;
     }
