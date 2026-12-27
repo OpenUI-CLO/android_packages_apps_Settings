@@ -403,13 +403,20 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                     // Apply the insets paddings to the view.
                     v.setPadding(insets.left, 0, insets.right, insets.bottom);
 
-                    // reset the top padding of search bar container to original top padding
-                    // plus insets top.
-                    View container = findViewById(R.id.app_bar_container);
-                    final int top_padding = getResources().getDimensionPixelSize(
-                            R.dimen.search_bar_container_top_padding);
-                    container.setPadding(container.getPaddingLeft(), top_padding + insets.top,
-                            container.getPaddingRight(), container.getPaddingBottom());
+                    // Apply top inset to the AppBarLayout when our collapsible header is present
+                    // so the collapsed toolbar sits cleanly below the status bar.
+                    View collapsingToolbar = findViewById(R.id.homepage_collapsing_toolbar);
+                    View appBar = findViewById(R.id.app_bar);
+                    if (collapsingToolbar != null && appBar != null) {
+                        appBar.setPadding(appBar.getPaddingLeft(), insets.top,
+                                appBar.getPaddingRight(), appBar.getPaddingBottom());
+                    } else {
+                        View container = findViewById(R.id.app_bar_container);
+                        final int top_padding = getResources().getDimensionPixelSize(
+                                R.dimen.search_bar_container_top_padding);
+                        container.setPadding(container.getPaddingLeft(), top_padding + insets.top,
+                                container.getPaddingRight(), container.getPaddingBottom());
+                    }
 
                     // Return CONSUMED if you don't want the window insets to keep being
                     // passed down to descendant views.

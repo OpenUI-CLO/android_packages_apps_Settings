@@ -21,6 +21,9 @@
 
     <dimen name="notif_channel_panel_max_height">300dp</dimen>
 
+    <!-- Homepage header: the tall one of portrait does not fit in landscape -->
+    <dimen name="homepage_collapsing_toolbar_height">96dp</dimen>
+
     <!-- Text Reading Settings -->
     <dimen name="text_reading_preview_layout_padding_horizontal_min">64dp</dimen>
     <dimen name="text_reading_preview_background_padding_horizontal_min">72dp</dimen>
