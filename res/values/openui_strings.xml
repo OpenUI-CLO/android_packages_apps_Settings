@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="openui_fod_screen_off_hint_title">Show fingerprint icon when screen is off</string>
+    <string name="openui_fod_screen_off_hint_summary">Briefly show the sensor area for 3 seconds after locking</string>
+
+    <string name="openui_fod_aod_icon_mode_title">Show fingerprint icon on Always-On Display</string>
+    <string-array name="openui_fod_aod_icon_mode_entries">
+        <item>Always</item>
+        <item>Briefly after locking (3 s)</item>
+        <item>Never</item>
+    </string-array>
+    <string-array name="openui_fod_aod_icon_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+</resources>

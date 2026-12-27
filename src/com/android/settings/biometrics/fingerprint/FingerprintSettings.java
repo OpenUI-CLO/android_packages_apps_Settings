@@ -239,6 +239,16 @@ public class FingerprintSettings extends SubSettings {
                                 context,
                                 KEY_SCREEN_OFF_FINGERPRINT_UNLOCK
                         ));
+                controllers.add(
+                        new FingerprintSettingsScreenOffHintPreferenceController(
+                                context,
+                                KEY_SCREEN_OFF_HINT
+                        ));
+                controllers.add(
+                        new FingerprintSettingsAodIconModePreferenceController(
+                                context,
+                                KEY_AOD_ICON_MODE
+                        ));
             }
             controllers.add(new FingerprintsEnrolledCategoryPreferenceController(context,
                     KEY_FINGERPRINTS_ENROLLED_CATEGORY));
@@ -275,6 +285,8 @@ public class FingerprintSettings extends SubSettings {
         @VisibleForTesting
         static final String KEY_SCREEN_OFF_FINGERPRINT_UNLOCK =
                 "security_settings_screen_off_unlock_udfps";
+        private static final String KEY_SCREEN_OFF_HINT = "openui_fod_icon_screen_off_hint";
+        private static final String KEY_AOD_ICON_MODE = "openui_fod_icon_aod_mode";
         private static final String KEY_FINGERPRINTS_ENROLLED_CATEGORY =
                 "security_settings_fingerprints_enrolled";
         private static final String KEY_FINGERPRINT_UNLOCK_CATEGORY =
@@ -938,6 +950,28 @@ public class FingerprintSettings extends SubSettings {
                         mScreenOffUnlockUdfpsPreferenceController.setChecked(!isChecked);
                         return true;
                     });
+
+            final TwoStatePreference screenOffHintPref =
+                    findPreference(KEY_SCREEN_OFF_HINT);
+            if (screenOffHintPref != null) {
+                final FingerprintSettingsScreenOffHintPreferenceController hintController =
+                        new FingerprintSettingsScreenOffHintPreferenceController(
+                                getContext(), KEY_SCREEN_OFF_HINT);
+                screenOffHintPref.setChecked(hintController.isChecked());
+                screenOffHintPref.setOnPreferenceChangeListener((preference, newValue) -> {
+                    hintController.setChecked(Boolean.TRUE.equals(newValue));
+                    return true;
+                });
+            }
+
+            final Preference aodIconModePref = findPreference(KEY_AOD_ICON_MODE);
+            if (aodIconModePref != null) {
+                final FingerprintSettingsAodIconModePreferenceController aodModeController =
+                        new FingerprintSettingsAodIconModePreferenceController(
+                                getContext(), KEY_AOD_ICON_MODE);
+                aodModeController.updateState(aodIconModePref);
+                aodIconModePref.setOnPreferenceChangeListener(aodModeController);
+            }
         }
 
         private void setupUseFingerprintToPreferences() {

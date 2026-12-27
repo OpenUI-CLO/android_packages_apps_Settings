@@ -81,6 +81,19 @@
             settings:keywords="@string/security_settings_screen_off_unlock_udfps_keywords"
             settings:controller="com.android.settings.biometrics.fingerprint.FingerprintSettingsScreenOffUnlockUdfpsPreferenceController"
             settings:isPreferenceVisible="false"/>
+
+        <SwitchPreferenceCompat
+            android:key="openui_fod_icon_screen_off_hint"
+            android:title="@string/openui_fod_screen_off_hint_title"
+            android:summary="@string/openui_fod_screen_off_hint_summary"
+            settings:controller="com.android.settings.biometrics.fingerprint.FingerprintSettingsScreenOffHintPreferenceController"/>
+
+        <ListPreference
+            android:key="openui_fod_icon_aod_mode"
+            android:title="@string/openui_fod_aod_icon_mode_title"
+            android:entries="@array/openui_fod_aod_icon_mode_entries"
+            android:entryValues="@array/openui_fod_aod_icon_mode_values"
+            settings:controller="com.android.settings.biometrics.fingerprint.FingerprintSettingsAodIconModePreferenceController"/>
     </PreferenceCategory>
 
     <PreferenceCategory
