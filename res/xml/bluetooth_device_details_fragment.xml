@@ -99,6 +99,9 @@
         android:key="bluetooth_profiles"/>
 
     <PreferenceCategory
+        android:key="bluetooth_audio_codec_group"/>
+
+    <PreferenceCategory
         android:key="bt_extra_options"/>
 
     <PreferenceCategory

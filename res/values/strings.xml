@@ -14619,4 +14619,14 @@ Data usage charges may apply.</string>
     <!-- Title for supervision PIN verification screen [CHAR LIMIT=60] -->
     <string name="supervision_full_screen_pin_verification_title">Enter supervision PIN</string>
     <string name="accessibility_illustration_content_description"><xliff:g id="feature" example="Select to Speak">%1$s</xliff:g> animation</string>
+    <!-- OpenUI: Bluetooth audio codec settings in device details -->
+    <string name="openui_bt_audio_codec_category">Audio codec &amp; quality</string>
+    <string name="openui_bt_codec_title">Bluetooth audio codec</string>
+    <string name="openui_bt_ldac_quality_title">LDAC playback quality</string>
+    <string name="openui_bt_ldac_990">Audio quality (990 kbps)</string>
+    <string name="openui_bt_ldac_660">Balanced audio &amp; connection (660 kbps)</string>
+    <string name="openui_bt_ldac_330">Connection stability (330 kbps)</string>
+    <string name="openui_bt_ldac_abr">Best effort (adaptive bitrate)</string>
+    <string name="openui_bt_sample_rate_title">Audio sample rate</string>
+    <string name="openui_bt_bits_per_sample_title">Audio bits per sample</string>
 </resources>

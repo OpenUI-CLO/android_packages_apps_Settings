@@ -496,6 +496,8 @@ public class BluetoothDeviceDetailsFragment extends BluetoothDetailsConfigurable
                     lifecycle));
             controllers.add(new BluetoothDetailsProfilesController(context, this, mManager,
                     mCachedDevice, lifecycle));
+            controllers.add(new BluetoothDetailsCodecController(context, this, mManager,
+                    mCachedDevice, lifecycle));
             controllers.add(new BluetoothDetailsMacAddressController(context, this, mCachedDevice,
                     lifecycle));
             controllers.add(new StylusDevicesController(context, mInputDevice, mCachedDevice,
