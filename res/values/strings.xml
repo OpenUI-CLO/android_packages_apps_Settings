@@ -14629,4 +14629,10 @@ Data usage charges may apply.</string>
     <string name="openui_bt_ldac_abr">Best effort (adaptive bitrate)</string>
     <string name="openui_bt_sample_rate_title">Audio sample rate</string>
     <string name="openui_bt_bits_per_sample_title">Audio bits per sample</string>
+    <!-- OpenUI: Fast charging toggle for unauthenticated replacement batteries -->
+    <string name="openui_unverified_fast_charge_title">Fast charging for non-original batteries</string>
+    <string name="openui_unverified_fast_charge_summary">Lift the 2 A limit on unauthenticated batteries (keeps 15–48 °C JEITA thermal protection and voltage cap active)</string>
+    <string name="openui_unverified_fast_charge_dialog_title">Allow fast charging?</string>
+    <string name="openui_unverified_fast_charge_dialog_message">The phone cannot verify a non-original battery, so its quality and the current it can take are unknown.\n\nFast charging heats it more. An unsuitable battery can swell, leak or catch fire. The temperature and voltage limits stay on, but they cannot make an unsafe battery safe.\n\nDo not leave it charging unattended. Unplug it if it gets very hot or the back cover lifts.</string>
+    <string name="openui_unverified_fast_charge_dialog_confirm">Allow</string>
 </resources>

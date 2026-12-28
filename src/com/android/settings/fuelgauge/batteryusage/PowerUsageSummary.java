@@ -41,6 +41,7 @@ import com.android.settings.fuelgauge.BatteryInfo;
 import com.android.settings.fuelgauge.BatteryInfoLoader;
 import com.android.settings.fuelgauge.BatteryUtils;
 import com.android.settings.fuelgauge.PowerUsageFeatureProvider;
+import com.android.settings.fuelgauge.UnverifiedFastChargePreferenceController;
 import com.android.settings.fuelgauge.batterytip.BatteryTipLoader;
 import com.android.settings.fuelgauge.batterytip.BatteryTipPreferenceController;
 import com.android.settings.fuelgauge.batterytip.tips.BatteryTip;
@@ -135,6 +136,8 @@ public class PowerUsageSummary extends PowerUsageBase
         mBatteryTipPreferenceController.setActivity(activity);
         mBatteryTipPreferenceController.setFragment(this);
         mBatteryTipPreferenceController.setBatteryTipListener(this::onBatteryTipHandled);
+
+        use(UnverifiedFastChargePreferenceController.class).setFragment(this);
     }
 
     @Override

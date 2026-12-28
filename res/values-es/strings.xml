@@ -5775,4 +5775,10 @@
     <string name="openui_bt_ldac_abr">Adaptativo (mejor esfuerzo)</string>
     <string name="openui_bt_sample_rate_title">Frecuencia de muestreo</string>
     <string name="openui_bt_bits_per_sample_title">Bits por muestra</string>
+    <!-- OpenUI: Fast charging toggle for unauthenticated replacement batteries -->
+    <string name="openui_unverified_fast_charge_title">Carga rápida en baterías no originales</string>
+    <string name="openui_unverified_fast_charge_summary">Levanta el límite de 2 A en baterías no autenticadas (mantiene activa la protección térmica JEITA de 15–48 °C y el tope de voltaje)</string>
+    <string name="openui_unverified_fast_charge_dialog_title">¿Permitir la carga rápida?</string>
+    <string name="openui_unverified_fast_charge_dialog_message">El teléfono no puede verificar una batería no original, así que no se conocen su calidad ni la corriente que admite.\n\nLa carga rápida la calienta más. Una batería inadecuada puede hincharse, perder líquido o incendiarse. Los límites de temperatura y voltaje siguen activos, pero no hacen segura una batería que no lo es.\n\nNo la dejes cargando sin vigilancia. Desenchúfala si se calienta mucho o si se levanta la tapa trasera.</string>
+    <string name="openui_unverified_fast_charge_dialog_confirm">Permitir</string>
 </resources>
