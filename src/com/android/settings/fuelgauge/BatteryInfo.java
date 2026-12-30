@@ -318,9 +318,10 @@ public class BatteryInfo {
         info.batteryStatus =
                 batteryBroadcast.getIntExtra(
                         BatteryManager.EXTRA_STATUS, BatteryManager.BATTERY_STATUS_UNKNOWN);
+        final int chargingSpeed = BatteryStatus.getChargingSpeed(context, batteryBroadcast);
         info.isFastCharging =
-                BatteryStatus.getChargingSpeed(context, batteryBroadcast)
-                        == BatteryStatus.CHARGING_FAST;
+                chargingSpeed == BatteryStatus.CHARGING_FAST
+                        || chargingSpeed == BatteryStatus.CHARGING_TURBO;
         if (info.isLongLife) {
             info.isBatteryDefender =
                     FeatureFactory.getFeatureFactory()
