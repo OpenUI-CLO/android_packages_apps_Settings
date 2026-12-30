@@ -31,11 +31,12 @@ import com.android.settings.core.BasePreferenceController;
 
 /**
  * Controls how the UDFPS fingerprint icon is displayed on Always-On Display:
- * 0 = Always, 1 = Briefly after locking (3 s), 2 = Never.
+ * 0 = Always, 1 = Briefly after locking (3 s, the default), 2 = Never.
  */
 public class FingerprintSettingsAodIconModePreferenceController
         extends BasePreferenceController implements Preference.OnPreferenceChangeListener {
     private static final String SETTING_KEY = "openui_fod_icon_aod_mode";
+    private static final int DEFAULT_MODE = 1;
 
     private final FingerprintManager mFingerprintManager;
 
@@ -66,7 +67,7 @@ public class FingerprintSettingsAodIconModePreferenceController
         int mode = Settings.Secure.getIntForUser(
                 mContext.getContentResolver(),
                 SETTING_KEY,
-                0,
+                DEFAULT_MODE,
                 mContext.getUserId());
         listPref.setValue(String.valueOf(mode));
         listPref.setSummary(getSummaryForMode(mode));
@@ -74,7 +75,7 @@ public class FingerprintSettingsAodIconModePreferenceController
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        int mode = 0;
+        int mode = DEFAULT_MODE;
         try {
             mode = Integer.parseInt(String.valueOf(newValue));
         } catch (NumberFormatException ignored) {
@@ -94,6 +95,6 @@ public class FingerprintSettingsAodIconModePreferenceController
         if (mode >= 0 && mode < entries.length) {
             return entries[mode];
         }
-        return entries[0];
+        return entries[DEFAULT_MODE];
     }
 }
