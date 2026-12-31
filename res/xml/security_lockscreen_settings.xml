@@ -92,6 +92,17 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:key="openui_pocket_lock_category"
+        android:title="@string/openui_pocket_lock_category">
+
+        <SwitchPreferenceCompat
+            android:key="openui_pocket_lock"
+            android:title="@string/openui_pocket_lock_title"
+            android:summary="@string/openui_pocket_lock_summary"
+            settings:controller="com.android.settings.display.PocketLockPreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="ambient_display_category_when_to_show"
         android:title="@string/ambient_display_category_triggers"
         settings:controller="com.android.settings.display.AmbientDisplayWhenToShowPreferenceController"
