@@ -31,4 +31,25 @@
     <string name="openui_pocket_lock_category">Protection</string>
     <string name="openui_pocket_lock_title">Pocket protection</string>
     <string name="openui_pocket_lock_summary">Block touches while the phone is locked in a pocket or a bag</string>
+
+    <string name="openui_aod_mode_title" translatable="false">Always-On Display</string>
+    <!-- Same order as the modes of AodHider in SystemUI -->
+    <string-array name="openui_aod_mode_entries">
+        <item>Always</item>
+        <item>Automatic</item>
+        <item>Tap to show</item>
+        <item>Off</item>
+    </string-array>
+    <string-array name="openui_aod_mode_summaries">
+        <item>Always shown, except in a pocket or a bag</item>
+        <item>Also hidden after a while in the dark without moving the phone</item>
+        <item>Shown for 10 seconds after a tap</item>
+        <item>Off</item>
+    </string-array>
+    <string-array name="openui_aod_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
 </resources>

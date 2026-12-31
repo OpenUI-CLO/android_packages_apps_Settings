@@ -25,4 +25,18 @@
     <string name="openui_pocket_lock_category">Protección</string>
     <string name="openui_pocket_lock_title">Protección en el bolsillo</string>
     <string name="openui_pocket_lock_summary">Bloquea los toques si el móvil está bloqueado en un bolsillo o un bolso</string>
+
+    <!-- Same order as the modes of AodHider in SystemUI -->
+    <string-array name="openui_aod_mode_entries">
+        <item>Siempre</item>
+        <item>Automático</item>
+        <item>Tocar para mostrar</item>
+        <item>Desactivado</item>
+    </string-array>
+    <string-array name="openui_aod_mode_summaries">
+        <item>Siempre visible, salvo en un bolsillo o un bolso</item>
+        <item>Se oculta también tras un rato a oscuras sin mover el móvil</item>
+        <item>Visible durante 10 segundos al tocar la pantalla</item>
+        <item>Desactivado</item>
+    </string-array>
 </resources>
