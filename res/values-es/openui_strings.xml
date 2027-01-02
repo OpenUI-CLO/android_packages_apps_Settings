@@ -39,4 +39,19 @@
         <item>Visible durante 10 segundos al tocar la pantalla</item>
         <item>Desactivado</item>
     </string-array>
+    <string name="openui_charging_category">Carga</string>
+    <string name="openui_charge_limit_title">Límite de carga</string>
+    <string-array name="openui_charge_limit_entries">
+        <item>80 %</item>
+        <item>85 %</item>
+        <item>90 %</item>
+        <item>95 %</item>
+        <item>Sin límite</item>
+    </string-array>
+    <string name="openui_charge_before_alarm_title">Terminar la carga antes de la alarma</string>
+    <string name="openui_charge_before_alarm_summary">De noche, espera al 80 % y carga el resto justo antes de que te levantes</string>
+    <string name="openui_bypass_games_title">Jugar con la corriente del cargador</string>
+    <string name="openui_bypass_games_summary">Con el cargador puesto, los juegos no cargan la batería y el móvil se calienta menos. Por debajo del 20 %, primero carga</string>
+    <string name="openui_bypass_car_title">Android Auto con la corriente del cargador</string>
+    <string name="openui_bypass_car_summary">La batería no se carga mientras el coche dé corriente suficiente</string>
 </resources>

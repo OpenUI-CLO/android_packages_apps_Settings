@@ -52,4 +52,26 @@
         <item>2</item>
         <item>3</item>
     </string-array>
+    <string name="openui_charging_category">Charging</string>
+    <string name="openui_charge_limit_title">Charge limit</string>
+    <string-array name="openui_charge_limit_entries">
+        <item>80%</item>
+        <item>85%</item>
+        <item>90%</item>
+        <item>95%</item>
+        <item>No limit</item>
+    </string-array>
+    <string name="openui_charge_before_alarm_title">Finish charging before the alarm</string>
+    <string name="openui_charge_before_alarm_summary">At night, wait at 80% and charge the rest just before you get up</string>
+    <string name="openui_bypass_games_title">Play on charger power</string>
+    <string name="openui_bypass_games_summary">With the charger connected, games do not charge the battery, so the phone stays cooler. It charges first below 20%</string>
+    <string name="openui_bypass_car_title">Android Auto on charger power</string>
+    <string name="openui_bypass_car_summary">The battery does not charge while the car gives enough power</string>
+    <string-array name="openui_charge_limit_values" translatable="false">
+        <item>80</item>
+        <item>85</item>
+        <item>90</item>
+        <item>95</item>
+        <item>100</item>
+    </string-array>
 </resources>
