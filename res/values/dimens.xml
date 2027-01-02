@@ -97,7 +97,17 @@
     <dimen name="multiple_users_user_icon_size">40dp</dimen>
 
     <!-- Homepage -->
-    <dimen name="homepage_collapsing_toolbar_height">216dp</dimen>
+    <dimen name="homepage_collapsing_toolbar_height">258dp</dimen>
+    <dimen name="homepage_expanded_title_margin_bottom">118dp</dimen>
+    <!-- Floating search bar -->
+    <dimen name="homepage_search_width">242dp</dimen>
+    <dimen name="homepage_search_margin_bottom">12dp</dimen>
+    <dimen name="homepage_search_scroll_padding">84dp</dimen>
+    <!-- Card margin, icon margin, icon and text margin: 10 + 16 + 26 + 16 -->
+    <dimen name="homepage_divider_inset">68dp</dimen>
+    <!-- Round icons of the homepage -->
+    <dimen name="homepage_round_icon_size">26dp</dimen>
+    <dimen name="homepage_round_icon_symbol_size">16dp</dimen>
     <dimen name="homepage_title_margin_bottom">8dp</dimen>
     <dimen name="homepage_title_margin_horizontal">24dp</dimen>
     <dimen name="homepage_padding_horizontal_two_pane">24dp</dimen>
@@ -107,7 +117,7 @@
     <dimen name="homepage_preference_icon_padding_start_two_pane">8dp</dimen>
     <dimen name="homepage_preference_text_padding_start">16dp</dimen>
     <dimen name="homepage_preference_text_padding_start_two_pane">24dp</dimen>
-    <dimen name="homepage_preference_text_padding_start_expressive">12dp</dimen>
+    <dimen name="homepage_preference_text_padding_start_expressive">16dp</dimen>
     <dimen name="homepage_app_bar_corner_radius">26dp</dimen>
     <dimen name="homepage_app_bar_padding_two_pane">6dp</dimen>
     <!-- bottom: search_bar_margin - homepage_app_bar_padding_two_pane -->

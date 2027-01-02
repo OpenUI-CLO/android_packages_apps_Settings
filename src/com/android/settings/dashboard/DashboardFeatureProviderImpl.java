@@ -43,6 +43,8 @@ import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.Icon;
 import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.OvalShape;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.UserHandle;
@@ -51,6 +53,7 @@ import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Log;
 import android.util.Pair;
+import android.view.Gravity;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -99,16 +102,16 @@ public class DashboardFeatureProviderImpl implements DashboardFeatureProvider {
 
     private static final Map<String, Pair<Integer, Integer>> COLOR_SCHEMES = ImmutableMap.of(
             "blue_variant", new Pair<>(
-                    R.color.homepage_blue_variant_fg, R.color.homepage_blue_variant_bg),
-            "blue", new Pair<>(R.color.homepage_blue_fg, R.color.homepage_blue_bg),
-            "pink", new Pair<>(R.color.homepage_pink_fg, R.color.homepage_pink_bg),
-            "orange", new Pair<>(R.color.homepage_orange_fg, R.color.homepage_orange_bg),
-            "yellow", new Pair<>(R.color.homepage_yellow_fg, R.color.homepage_yellow_bg),
-            "green", new Pair<>(R.color.homepage_green_fg, R.color.homepage_green_bg),
-            "grey", new Pair<>(R.color.homepage_grey_fg, R.color.homepage_grey_bg),
-            "cyan", new Pair<>(R.color.homepage_cyan_fg, R.color.homepage_cyan_bg),
-            "red", new Pair<>(R.color.homepage_red_fg, R.color.homepage_red_bg),
-            "purple", new Pair<>(R.color.homepage_purple_fg, R.color.homepage_purple_bg)
+                    R.color.openui_icon_symbol, R.color.openui_icon_blue_variant),
+            "blue", new Pair<>(R.color.openui_icon_symbol, R.color.openui_icon_blue),
+            "pink", new Pair<>(R.color.openui_icon_symbol, R.color.openui_icon_pink),
+            "orange", new Pair<>(R.color.openui_icon_symbol, R.color.openui_icon_orange),
+            "yellow", new Pair<>(R.color.openui_icon_symbol, R.color.openui_icon_yellow),
+            "green", new Pair<>(R.color.openui_icon_symbol, R.color.openui_icon_green),
+            "grey", new Pair<>(R.color.openui_icon_symbol, R.color.openui_icon_grey),
+            "cyan", new Pair<>(R.color.openui_icon_symbol, R.color.openui_icon_cyan),
+            "red", new Pair<>(R.color.openui_icon_symbol, R.color.openui_icon_red),
+            "purple", new Pair<>(R.color.openui_icon_symbol, R.color.openui_icon_purple)
     );
 
     protected final Context mContext;
@@ -520,8 +523,15 @@ public class DashboardFeatureProviderImpl implements DashboardFeatureProvider {
 
     private Drawable getRoundedIcon(Drawable iconDrawable, int fgColorId, int bgColorId) {
         iconDrawable.setTint(mContext.getColor(fgColorId));
-        AdaptiveIcon roundedIcon = new AdaptiveIcon(mContext, iconDrawable);
-        roundedIcon.setBackgroundColor(mContext.getColor(bgColorId));
+        ShapeDrawable circle = new ShapeDrawable(new OvalShape());
+        circle.getPaint().setColor(mContext.getColor(bgColorId));
+        LayerDrawable roundedIcon = new LayerDrawable(new Drawable[] {circle, iconDrawable});
+        int size = mContext.getResources().getDimensionPixelSize(R.dimen.homepage_round_icon_size);
+        int symbolSize = mContext.getResources().getDimensionPixelSize(
+                R.dimen.homepage_round_icon_symbol_size);
+        roundedIcon.setLayerSize(0, size, size);
+        roundedIcon.setLayerSize(1, symbolSize, symbolSize);
+        roundedIcon.setLayerGravity(1, Gravity.CENTER);
         return roundedIcon;
     }
 

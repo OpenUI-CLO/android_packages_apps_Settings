@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Round icons of the homepage: white symbol on a solid color -->
+    <color name="openui_icon_symbol">#FFFFFF</color>
+    <color name="openui_icon_blue_variant">#3A66C8</color>
+    <color name="openui_icon_blue">#2F73E0</color>
+    <color name="openui_icon_pink">#D2557A</color>
+    <color name="openui_icon_orange">#C8661C</color>
+    <color name="openui_icon_yellow">#A97A00</color>
+    <color name="openui_icon_green">#2E8F5E</color>
+    <color name="openui_icon_grey">#69707D</color>
+    <color name="openui_icon_cyan">#1A8796</color>
+    <color name="openui_icon_red">#CF3B3B</color>
+    <color name="openui_icon_purple">#7357D0</color>
+    <!-- Floating search bar -->
+    <color name="openui_floating">#FFFFFF</color>
+</resources>

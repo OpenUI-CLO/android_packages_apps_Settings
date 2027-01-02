@@ -488,10 +488,6 @@ public class SettingsHomepageActivity extends FragmentActivity implements
 
         // Update content background.
         findViewById(android.R.id.content).setBackgroundColor(color);
-        if (Flags.homepageRevamp()) {
-            //Update search bar background
-            findViewById(R.id.app_bar_container).setBackgroundColor(color);
-        }
     }
 
     private void showSuggestionFragment(boolean scrollNeeded) {

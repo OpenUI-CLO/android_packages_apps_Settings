@@ -16,6 +16,7 @@
 
 package com.android.settings.core;
 
+import android.graphics.drawable.LayerDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
@@ -177,5 +178,16 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
 
         View v = holder.itemView;
         v.setBackgroundResource(backgroundRes);
+
+        // The line between two rows starts at the text, after the icon.
+        View icon = holder.findViewById(android.R.id.icon);
+        if (icon != null && icon.getVisibility() == View.VISIBLE
+                && v.getBackground() instanceof LayerDrawable) {
+            LayerDrawable background = (LayerDrawable) v.getBackground().mutate();
+            if (background.getNumberOfLayers() > 1) {
+                background.setLayerInsetStart(1, v.getResources().getDimensionPixelSize(
+                        com.android.settings.R.dimen.homepage_divider_inset));
+            }
+        }
     }
 }

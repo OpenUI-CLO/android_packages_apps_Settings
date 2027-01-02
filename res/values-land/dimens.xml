@@ -23,6 +23,7 @@
 
     <!-- Homepage header: the tall one of portrait does not fit in landscape -->
     <dimen name="homepage_collapsing_toolbar_height">96dp</dimen>
+    <dimen name="homepage_expanded_title_margin_bottom">32dp</dimen>
 
     <!-- Text Reading Settings -->
     <dimen name="text_reading_preview_layout_padding_horizontal_min">64dp</dimen>

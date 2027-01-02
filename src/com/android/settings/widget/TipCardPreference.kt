@@ -22,10 +22,11 @@ import android.util.AttributeSet
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
-import com.android.settings.spa.preference.ComposePreference
+import com.android.settings.spa.preference.ComposeGroupSectionPreference
 import com.android.settingslib.spa.widget.card.CardButton
 import com.android.settingslib.spa.widget.card.CardModel
 import com.android.settingslib.spa.widget.card.SettingsCard
+import com.android.settingslib.widget.theme.R as SettingsThemeR
 
 /** A preference for settings banner tips card. */
 class TipCardPreference
@@ -33,7 +34,7 @@ class TipCardPreference
 constructor(
     context: Context,
     attr: AttributeSet? = null,
-) : ComposePreference(context, attr) {
+) : ComposeGroupSectionPreference(context, attr) {
 
     /** A icon resource id for displaying icon on tips card. */
     var iconResId: Int? = null
@@ -92,6 +93,8 @@ constructor(
                     tintColor = tintColorResId?.let { Color(context.getColor(it)) }
                         ?: Color.Unspecified,
                     onDismiss = onDismiss,
+                    containerColor =
+                        Color(context.getColor(SettingsThemeR.color.settingslib_openui_card)),
                     imageVector =
                     iconResId
                         ?.takeIf { it != Resources.ID_NULL }

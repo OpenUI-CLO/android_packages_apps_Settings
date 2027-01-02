@@ -26,6 +26,8 @@
         android:id="@+id/main_content_scrollable_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/homepage_search_scroll_padding"
         app:layout_behavior="com.android.settings.widget.HomepageAppBarScrollingViewBehavior">
 
         <LinearLayout
@@ -74,11 +76,12 @@
             app:layout_scrollFlags="scroll|exitUntilCollapsed|snap"
             app:title="@string/settings_label"
             app:expandedTitleGravity="center_horizontal|bottom"
-            app:expandedTitleMarginBottom="32dp"
+            app:titleCollapseMode="fade"
+            app:expandedTitleMarginBottom="@dimen/homepage_expanded_title_margin_bottom"
             app:collapsedTitleGravity="start|center_vertical"
-            app:expandedTitleTextAppearance="@style/CollapsingToolbarTitle.Expanded"
-            app:collapsedTitleTextAppearance="@style/CollapsingToolbarTitle.Collapsed"
-            app:contentScrim="?android:attr/colorBackground"
+            app:expandedTitleTextAppearance="@style/HomepageToolbarTitle.Expanded"
+            app:collapsedTitleTextAppearance="@style/HomepageToolbarTitle.Collapsed"
+            app:contentScrim="@color/settingslib_openui_background"
             app:scrimAnimationDuration="80"
             app:toolbarId="@+id/homepage_action_bar">
 
@@ -88,19 +91,19 @@
                 android:layout_height="?android:attr/actionBarSize"
                 app:layout_collapseMode="pin"/>
         </com.google.android.material.appbar.CollapsingToolbarLayout>
-
-        <LinearLayout
-            android:id="@+id/app_bar_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingTop="4dp"
-            android:paddingBottom="12dp"
-            android:paddingStart="?android:attr/listPreferredItemPaddingStart"
-            android:paddingEnd="?android:attr/listPreferredItemPaddingEnd">
-
-            <include layout="@layout/search_bar_unified_version"/>
-
-        </LinearLayout>
     </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Floats over the list, within reach of the thumb -->
+    <FrameLayout
+        android:id="@+id/app_bar_container"
+        android:layout_width="@dimen/homepage_search_width"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="@dimen/homepage_search_margin_bottom"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <include layout="@layout/search_bar_unified_version"/>
+
+    </FrameLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -485,8 +485,8 @@
 
     <style name="SearchBarStyle_v2">
         <item name="android:theme">@style/Theme.MaterialComponents.DayNight</item>
-        <item name="cardCornerRadius">40dp</item>
-        <item name="cardElevation">0dp</item>
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">6dp</item>
         <item name="strokeWidth">1dp</item>
         <item name="strokeColor">@color/settingslib_materialColorOutlineVariant</item>
     </style>
@@ -796,6 +796,14 @@
         <item name="android:textColor">?android:attr/textColorSecondary</item>
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:gravity">start</item>
+    </style>
+
+    <style name="HomepageToolbarTitle.Expanded" parent="CollapsingToolbarTitle.Expanded">
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="HomepageToolbarTitle.Collapsed" parent="CollapsingToolbarTitle.Collapsed">
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="HomepageTitleText" parent="CollapsingToolbarTitle.Expanded">
